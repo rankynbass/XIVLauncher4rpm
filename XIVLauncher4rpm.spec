@@ -40,26 +40,54 @@ Source1:        XIVLauncher4rpm-rb-v%{DownstreamTag}.tar.gz
 
 # These package names are from the fedora / redhat repos. Other rpm distros might
 # have different names for these.
-# (x or y) has been used where fedora and opensuse have different package names (fedora-pkg or opensuse-pkg).
+# Separate sections per distro: the "x" name was fedora, "y" name was opensuse.
+%if 0%{?suse_version}
+# OpenSUSE requirements
 Requires:       aria2
-Requires:       (SDL3 or libSDL3-0)
-Requires:       (libsecret or libsecret-1-0)
-Requires:       (libattr or libattr1)
+Requires:       libSDL3-0
+Requires:       libsecret-1-0
+Requires:       libattr1
 Requires:       fontconfig
 Requires:       lcms2
-Requires:       (libXcursor or libXcursor1)
-Requires:       (libXrandr or libXrandr2)
-Requires:       (libXdamage or libXdamage1)
-Requires:       (libXi or libXi6)
-Requires:       (gettext or gettext-runtime)
-Requires:       (freetype or libfreetype6)
-Requires:       (mesa-libGLU or libGLU1)
-Requires:       (libSM or libSM6)
-Requires:       (libgcc or libgcc_s1)
-Requires:       (libpcap or libpcap1)
-Requires:       (libFAudio or libFAudio0)
+Requires:       libXcursor1
+Requires:       libXrandr2
+Requires:       libXdamage1
+Requires:       libXi6
+Requires:       gettext-runtime
+Requires:       libfreetype6
+Requires:       libGLU1
+Requires:       libSM6
+Requires:       libgcc_s1
+Requires:       libpcap1
+Requires:       libFAudio0
 Requires:       desktop-file-utils
 Requires:       zstd
+%else
+# Fedora requirements
+Requires:       aria2
+Requires:       SDL3
+Requires:       libsecret
+Requires:       libattr
+Requires:       fontconfig
+Requires:       lcms2
+Requires:       libXcursor
+Requires:       libXrandr
+Requires:       libXdamage
+Requires:       libXi
+Requires:       gettext
+Requires:       freetype
+Requires:       mesa-libGLU
+Requires:       libSM
+Requires:       libgcc
+Requires:       libpcap
+Requires:       libFAudio
+Requires:       desktop-file-utils
+Requires:       zstd
+# Fedora >= 45 ships OpenSSL 3.x as openssl3-libs
+%if 0%{?fedora} >= 45
+Requires:       openssl3-libs
+%endif
+%endif
 Provides:       %{xlname}
 
 # There isn't any linux / rpm debug info available with the source git
