@@ -62,6 +62,7 @@ Requires:       libpcap1
 Requires:       libFAudio0
 Requires:       desktop-file-utils
 Requires:       zstd
+Requires:       libunwind
 %else
 # Fedora requirements
 Requires:       aria2
@@ -83,6 +84,7 @@ Requires:       libpcap
 Requires:       libFAudio
 Requires:       desktop-file-utils
 Requires:       zstd
+Requires:       libunwind
 # Fedora >= 45 ships OpenSSL 3.x as openssl3-libs
 %if 0%{?fedora} >= 45
 Requires:       openssl3-libs
